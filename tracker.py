@@ -2,11 +2,15 @@ expenses = []
 
 
 def add_expense(title, amount):
+    clean_title = title.strip()
+    if not clean_title:
+        print("Expense title cannot be empty.")
+        return
     if amount <= 0:
         print("Amount must be greater than 0.")
         return
-    expenses.append({"title": title.strip(), "amount": amount})
-    print(f"Added: {title.strip()} - ₹{amount:.2f}")
+    expenses.append({"title": clean_title, "amount": amount})
+    print(f"Added: {clean_title} - ₹{amount:.2f}")
 
 
 def show_total():
@@ -15,6 +19,10 @@ def show_total():
 
 
 if __name__ == "__main__":
-    add_expense("Notebook", 120)
-    add_expense("Tea and snacks", 45)
-    show_total()
+    title = input("Enter expense title: ")
+    try:
+        amount = float(input("Enter amount (₹): "))
+        add_expense(title, amount)
+        show_total()
+    except ValueError:
+        print("Please enter a valid number for amount.")
