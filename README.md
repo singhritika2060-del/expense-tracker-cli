@@ -1,11 +1,11 @@
 # Expense Tracker CLI
 
-A beginner-friendly Python command-line script to record expenses and view the total amount spent.
+A beginner-friendly Python command-line application to record expenses, view saved items, and check total spending.
 
 ## Features
-- Adds an expense with a title and amount
-- Checks for empty titles, non-numeric input, and zero/negative amounts
-- Displays the running total in INR (`₹`)
+- Interactive menu to add expenses, view all saved expenses, check total spending, or exit
+- Input validation for empty titles, invalid numbers, and zero or negative amounts
+- Local JSON persistence (`expenses.json`) so expenses stay saved between runs
 
 ## How to Run Locally
 1. Clone the repository:
